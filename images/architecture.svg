@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" font-family="'Amazon Ember', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/>
+    </marker>
+    <style>
+      .tb { font-size: 13px; fill: #232F3E; font-weight: 700; }
+      .s { font-size: 11px; fill: #545B64; }
+      .grp { font-size: 12px; font-weight: 700; }
+      .line { fill: none; stroke: #232F3E; stroke-width: 1.6; marker-end: url(#arr); }
+      .step { font-size: 11px; font-weight: 700; fill: #fff; }
+      .lbl { font-size: 11px; fill: #232F3E; }
+    </style>
+  </defs>
+  <rect width="1100" height="520" fill="#fff"/>
+
+  <!-- AWS Cloud / Region -->
+  <rect x="10" y="10" width="1080" height="500" fill="none" stroke="#232F3E" stroke-width="1.4"/>
+  <rect x="10" y="10" width="26" height="24" fill="#232F3E"/>
+  <text x="23" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="#FF9900">aws</text>
+  <text x="44" y="27" class="grp" fill="#232F3E">AWS Cloud · one region</text>
+
+  <!-- EventBridge Scheduler -->
+  <rect x="30" y="60" width="220" height="200" fill="#fff" stroke="#E7157B" stroke-width="1.4"/>
+  <rect x="30" y="60" width="40" height="22" fill="#E7157B"/><text x="50" y="75" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">EB</text>
+  <text x="78" y="76" class="tb">EventBridge Scheduler</text>
+  <rect x="44" y="96" width="192" height="64" rx="4" fill="#FDF0F6" stroke="#E7157B"/>
+  <text x="54" y="116" class="tb">scale-down</text>
+  <text x="54" y="133" class="s">cron(0 19 ? * MON-FRI *)</text>
+  <text x="54" y="148" class="s">Europe/London, DST-aware</text>
+  <rect x="44" y="172" width="192" height="64" rx="4" fill="#FDF0F6" stroke="#E7157B"/>
+  <text x="54" y="192" class="tb">scale-up</text>
+  <text x="54" y="209" class="s">cron(0 7 ? * MON-FRI *)</text>
+  <text x="54" y="224" class="s">retries, can be paused</text>
+
+  <!-- Lambda -->
+  <rect x="320" y="60" width="250" height="200" fill="#fff" stroke="#ED7100" stroke-width="1.4"/>
+  <rect x="320" y="60" width="40" height="22" fill="#ED7100"/><text x="340" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">λ</text>
+  <text x="368" y="76" class="tb">AWS Lambda</text>
+  <text x="510" y="76" class="s">Python 3.12</text>
+  <text x="510" y="90" class="s">arm64</text>
+  <g font-size="12" fill="#232F3E">
+    <rect x="334" y="100" width="108" height="30" rx="3" fill="#FFF4E8" stroke="#ED7100"/><text x="388" y="120" text-anchor="middle">ecs-scale-down</text>
+    <rect x="450" y="100" width="108" height="30" rx="3" fill="#FFF4E8" stroke="#ED7100"/><text x="504" y="120" text-anchor="middle">eks-scale-down</text>
+    <rect x="334" y="176" width="108" height="30" rx="3" fill="#FFF4E8" stroke="#ED7100"/><text x="388" y="196" text-anchor="middle">ecs-scale-up</text>
+    <rect x="450" y="176" width="108" height="30" rx="3" fill="#FFF4E8" stroke="#ED7100"/><text x="504" y="196" text-anchor="middle">eks-scale-up</text>
+  </g>
+
+  <!-- DynamoDB -->
+  <rect x="320" y="320" width="250" height="118" fill="#fff" stroke="#C925D1" stroke-width="1.4"/>
+  <rect x="320" y="320" width="40" height="22" fill="#C925D1"/><text x="340" y="335" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">DDB</text>
+  <text x="368" y="336" class="tb">Amazon DynamoDB</text>
+  <text x="334" y="360" class="s">on-demand, point-in-time recovery</text>
+  <text x="334" y="380" class="s">resource_type + resource_arn →</text>
+  <text x="334" y="396" class="s">ECS desiredCount, or node group</text>
+  <text x="334" y="412" class="s">min / max / desired. Conditional writes,</text>
+  <text x="334" y="426" class="s">so re-runs never overwrite saved sizes</text>
+
+  <!-- Targets -->
+  <rect x="660" y="60" width="410" height="100" fill="#fff" stroke="#ED7100" stroke-width="1.4"/>
+  <rect x="660" y="60" width="40" height="22" fill="#ED7100"/><text x="680" y="75" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">ECS</text>
+  <text x="708" y="76" class="tb">Amazon ECS clusters</text>
+  <text x="674" y="102" class="s">Every service: desiredCount → 0, restored to the saved count.</text>
+  <text x="674" y="120" class="s">Works for Fargate and EC2 launch types.</text>
+  <text x="674" y="138" class="s">ecs:UpdateService allowed only on services in the named clusters.</text>
+
+  <rect x="660" y="180" width="410" height="100" fill="#fff" stroke="#ED7100" stroke-width="1.4"/>
+  <rect x="660" y="180" width="40" height="22" fill="#ED7100"/><text x="680" y="195" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">EKS</text>
+  <text x="708" y="196" class="tb">Amazon EKS managed node groups</text>
+  <text x="674" y="222" class="s">eks:UpdateNodegroupConfig → min 0 / desired 0, restored after.</text>
+  <text x="674" y="240" class="s">Uses the EKS API, not the Auto Scaling group, so EKS doesn't</text>
+  <text x="674" y="258" class="s">reconcile the change away. The EC2 nodes stop billing overnight.</text>
+
+  <!-- CloudWatch -->
+  <rect x="660" y="320" width="196" height="110" fill="#fff" stroke="#E7157B" stroke-width="1.4"/>
+  <rect x="660" y="320" width="40" height="22" fill="#E7157B"/><text x="680" y="335" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">CW</text>
+  <text x="708" y="336" class="tb">CloudWatch</text>
+  <text x="674" y="360" class="s">Logs, 30-day retention</text>
+  <text x="674" y="378" class="s">Errors alarm per function</text>
+  <text x="674" y="396" class="s">(any failed resource fails</text>
+  <text x="674" y="412" class="s">the invocation)</text>
+
+  <rect x="884" y="320" width="186" height="110" fill="#fff" stroke="#E7157B" stroke-width="1.4"/>
+  <rect x="884" y="320" width="40" height="22" fill="#E7157B"/><text x="904" y="335" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">SNS</text>
+  <text x="932" y="336" class="tb">Amazon SNS</text>
+  <text x="898" y="360" class="s">your topic (optional):</text>
+  <text x="898" y="378" class="s">email, Slack, PagerDuty</text>
+
+  <!-- IAM -->
+  <rect x="30" y="320" width="220" height="110" fill="#fff" stroke="#DD344C" stroke-width="1.4"/>
+  <rect x="30" y="320" width="40" height="22" fill="#DD344C"/><text x="50" y="335" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">IAM</text>
+  <text x="78" y="336" class="tb">AWS IAM</text>
+  <text x="44" y="360" class="s">Scheduler role: lambda:InvokeFunction</text>
+  <text x="44" y="376" class="s">on these 4 functions only</text>
+  <text x="44" y="396" class="s">Lambda role: scoped to the named</text>
+  <text x="44" y="412" class="s">clusters, this table, its log groups</text>
+
+  <!-- flows -->
+  <path d="M236 128 L332 115" class="line"/>
+  <path d="M236 204 L332 191" class="line"/>
+  <circle cx="284" cy="104" r="9" fill="#232F3E"/><text x="284" y="108" text-anchor="middle" class="step">1</text>
+
+  <path d="M388 130 L388 318" class="line"/>
+  <circle cx="374" cy="290" r="9" fill="#232F3E"/><text x="374" y="294" text-anchor="middle" class="step">2</text>
+  <text x="398" y="294" class="lbl">save size</text>
+
+  <path d="M558 115 L658 110" class="line"/>
+  <path d="M558 200 L658 230" class="line"/>
+  <circle cx="606" cy="96" r="9" fill="#232F3E"/><text x="606" y="100" text-anchor="middle" class="step">3</text>
+  <text x="590" y="152" class="lbl">scale to 0 /</text>
+  <text x="590" y="166" class="lbl">restore</text>
+
+  <path d="M504 318 L504 208" class="line"/>
+  <circle cx="518" cy="290" r="9" fill="#232F3E"/><text x="518" y="294" text-anchor="middle" class="step">4</text>
+  <text x="440" y="275" class="lbl">read, then delete</text>
+
+  <path d="M570 245 L622 245 L622 372 L658 372" class="line" stroke-dasharray="4 3"/>
+  <text x="630" y="300" class="lbl">logs,</text>
+  <text x="630" y="314" class="lbl">errors</text>
+  <path d="M856 375 L882 375" class="line"/>
+
+  <!-- legend -->
+  <text x="30" y="470" class="s">1. Both schedules run in your time zone.  2. Scale-down saves each service's or node group's current size before setting it to zero.</text>
+  <text x="30" y="488" class="s">3. ECS services and EKS node groups are changed through their own APIs.  4. Scale-up restores exactly what was saved, then deletes the record.</text>
+</svg>
